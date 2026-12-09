@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>奶龍大人的遊戲基地</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#090d1c;--panel:#121a30;--panel2:#18233e;--text:#f3f6ff;
+      --muted:#9aa8c7;--line:#293858;--cyan:#42e8f5;--violet:#9b7bff;
+      --pink:#ff6fba;--shadow:0 22px 60px #0008;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;
+      background:radial-gradient(ellipse at 15% 5%,#27356b70,transparent 35%),
+      radial-gradient(ellipse at 90% 20%,#4b1f6470,transparent 32%),
+      linear-gradient(145deg,#080b17,#10172b 55%,#090d1c);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+      background-image:linear-gradient(#8aa4ff10 1px,transparent 1px),linear-gradient(90deg,#8aa4ff10 1px,transparent 1px);
+      background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .wrap{position:relative;max-width:1100px;margin:auto;padding:28px 22px 54px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:56px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.88rem;letter-spacing:1.5px;font-weight:800}
+    .brand-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid #42e8f566;border-radius:12px;
+      color:var(--cyan);background:#42e8f511;box-shadow:0 0 22px #42e8f522;font-size:1.25rem}
+    .mode{border:1px solid var(--line);background:#ffffff09;color:var(--text);padding:9px 13px;border-radius:999px;
+      font:inherit;font-size:.85rem;cursor:pointer;transition:.2s}
+    .mode:hover{border-color:var(--cyan);color:var(--cyan)}
+    .hero{text-align:center;margin:0 auto 42px;max-width:760px;animation:rise .7s ease both}
+    .tag{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:.78rem;font-weight:900;letter-spacing:3px;
+      border:1px solid #42e8f544;background:#42e8f50d;padding:8px 13px;border-radius:999px}
+    h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.12;margin:20px 0 14px;letter-spacing:1px;
+      background:linear-gradient(100deg,#fff 15%,#83f3ff 48%,#c7a5ff 82%);-webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 0 42px #8d91ff20}
+    .hero p{color:var(--muted);font-size:1.02rem;line-height:1.8;margin:0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .section-head h2{font-size:1.18rem;margin:0;letter-spacing:1px}
+    .section-head span{color:var(--muted);font-size:.82rem}
+    .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .game-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:370px;padding:25px;
+      background:linear-gradient(145deg,#182441ed,#11182ded);border:1px solid #52658c66;border-radius:24px;
+      box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s;isolation:isolate}
+    .game-card:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;right:-95px;top:-105px;
+      background:var(--glow);filter:blur(2px);opacity:.22;transition:transform .35s,opacity .35s}
+    .game-card:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.14;
+      background:linear-gradient(125deg,transparent 35%,var(--glow),transparent 75%);transform:translateX(-110%);transition:transform .7s}
+    .game-card:hover{transform:translateY(-8px);border-color:var(--glow);box-shadow:0 25px 70px #0009,0 0 28px color-mix(in srgb,var(--glow) 22%,transparent)}
+    .game-card:hover:before{transform:scale(1.25);opacity:.35}.game-card:hover:after{transform:translateX(110%)}
+    .rps{--glow:#ff75b9}.dice{--glow:#53e8f5}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .number{font-size:.78rem;font-weight:900;letter-spacing:2px;color:var(--muted)}
+    .status{font-size:.72rem;color:#9ef4d0;border:1px solid #5ee2ad55;background:#5ee2ad12;border-radius:999px;padding:6px 10px}
+    .art{height:142px;display:grid;place-items:center;margin:15px 0 12px;position:relative}
+    .art:before{content:"";position:absolute;width:145px;height:145px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--glow) 60%,transparent);
+      box-shadow:0 0 40px color-mix(in srgb,var(--glow) 20%,transparent);animation:spin 18s linear infinite}
+    .art-emoji{font-size:5rem;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--glow) 50%,transparent));animation:float 3s ease-in-out infinite}
+    .game-card h3{font-size:1.55rem;margin:0 0 9px}
+    .game-card p{color:var(--muted);line-height:1.75;margin:0 0 20px;flex:1}
+    .play{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#07111e;font-weight:950;
+      padding:13px 17px;border-radius:13px;background:linear-gradient(100deg,var(--glow),#c6faff);
+      box-shadow:0 8px 24px color-mix(in srgb,var(--glow) 22%,transparent);transition:filter .2s,transform .2s}
+    .rps .play{background:linear-gradient(100deg,#ff79bc,#ffd0e7)}
+    .play:hover{filter:brightness(1.12);transform:translateY(-2px)}
+    .footer{text-align:center;color:#7382a4;font-size:.8rem;margin-top:42px;letter-spacing:1px}
+    .footer b{color:#a9b8d9}
+    body.light{color-scheme:light;--bg:#eef3ff;--panel:#fff;--panel2:#f6f8ff;--text:#202b48;--muted:#657391;--line:#d5deef;--shadow:0 18px 45px #52658c20;
+      background:radial-gradient(ellipse at 10% 0%,#d7e9ff,transparent 36%),radial-gradient(ellipse at 95% 15%,#f5ddf1,transparent 33%),#eef3ff}
+    body.light:before{opacity:.35;background-image:linear-gradient(#5875a010 1px,transparent 1px),linear-gradient(90deg,#5875a010 1px,transparent 1px)}
+    body.light .game-card{background:linear-gradient(145deg,#ffffffed,#f6f8ffed);border-color:#cdd8ed}
+    body.light .mode{background:#fff9;color:var(--text)}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:720px){.wrap{padding:18px 15px 38px}.topbar{margin-bottom:42px}.games{grid-template-columns:1fr}.game-card{min-height:345px}.hero{margin-bottom:34px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span> NAILONG ARCADE</div>
+      <button class="mode" id="themeToggle" type="button" aria-label="切換深淺色模式">☀️ 切換淺色模式</button>
+    </nav>
+
+    <header class="hero">
+      <div class="tag">🎮 PLAYER HUB <span>•</span> GAME ON</div>
+      <h1>奶龍大人的遊戲基地</h1>
+      <p>歡迎來到專屬電玩大廳！選擇你的挑戰，<br>準備好就按下開始，展開一場精彩對決。</p>
+    </header>
+
+    <section aria-labelledby="gamesTitle">
+      <div class="section-head">
+        <h2 id="gamesTitle">選擇你的遊戲</h2>
+        <span>SELECT A GAME · 02 TITLES</span>
+      </div>
+      <div class="games">
+        <article class="game-card rps">
+          <div class="card-top"><span class="number">GAME 01 / BATTLE</span><span class="status">● READY TO PLAY</span></div>
+          <div class="art" aria-hidden="true"><div class="art-emoji">✊ ✋ ✌️</div></div>
+          <h3>猜拳終極大對決</h3>
+          <p>出拳決勝負！和對手展開刺激的猜拳對戰，考驗你的判斷與一點點好運，看看誰才是真正的猜拳王者。</p>
+          <a class="play" href="rps.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+        </article>
+
+        <article class="game-card dice">
+          <div class="card-top"><span class="number">GAME 02 / DICE</span><span class="status">● READY TO PLAY</span></div>
+          <div class="art" aria-hidden="true"><div class="art-emoji">🎲</div></div>
+          <h3>擲雙骰子大對決</h3>
+          <p>擲出你的幸運點數！和電腦比拚雙骰總分，搭配特殊技能與冒險事件，朝勝利終點前進吧！</p>
+          <a class="play" href="dice.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">© <b>奶龍大人的遊戲基地</b> · HAVE FUN & GOOD LUCK</footer>
+  </div>
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      const light = document.body.classList.toggle('light');
+      toggle.textContent = light ? '🌙 切換深色模式' : '☀️ 切換淺色模式';
+      document.querySelector('meta[name="theme-color"]').content = light ? '#eef3ff' : '#090d1c';
+    });
+  </script>
+</body>
+</html>
